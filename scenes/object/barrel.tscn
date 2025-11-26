@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://x82mi5c8qq4r"]
+
+[ext_resource type="Texture2D" uid="uid://byporirsqa61x" path="res://assets/barrel.png" id="1_ms0nq"]
+[ext_resource type="Script" uid="uid://dwi43odqg8ada" path="res://scenes/object/barrel.gd" id="2_f3mnf"]
+[ext_resource type="PackedScene" uid="uid://dsmkxp7j23e2q" path="res://scenes/damage/apply_dmg.tscn" id="3_0i87u"]
+[ext_resource type="PackedScene" uid="uid://bvjae1qd76ox5" path="res://scenes/damage/damage manager/dmg manager.tscn" id="4_0e4fc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ccw0"]
+size = Vector2(23, 15)
+
+[node name="Sprite2D" type="Sprite2D"]
+show_behind_parent = true
+texture = ExtResource("1_ms0nq")
+script = ExtResource("2_f3mnf")
+
+[node name="ApplyDmg" parent="." instance=ExtResource("3_0i87u")]
+position = Vector2(-3, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-3.5, 9.5)
+shape = SubResource("RectangleShape2D_5ccw0")
+
+[node name="DmgManager" parent="." instance=ExtResource("4_0e4fc")]

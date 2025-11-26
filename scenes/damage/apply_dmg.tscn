@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsmkxp7j23e2q"]
+
+[ext_resource type="Script" uid="uid://dlju0xtkd05a1" path="res://scenes/damage/apply_dmg.gd" id="1_c5w1k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4smv"]
+size = Vector2(24, 31)
+
+[node name="ApplyDmg" type="Area2D"]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("1_c5w1k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_y4smv")
+debug_color = Color(0.7872552, 0.39121684, 0.49069864, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
